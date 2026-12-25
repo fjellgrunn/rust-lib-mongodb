@@ -1,0 +1,19 @@
+{
+  "format": "fjell.selection/1",
+  "component": "lib-mongodb",
+  "repository": "fjellgrunn/rust-lib-mongodb",
+  "language": "rust",
+  "version": "0.1.0",
+  "distribution": "source",
+  "question": "Does one screen need all the registrations under a specific team season?",
+  "why": "MongoStore keeps one document per Item. It indexes the full parent path, so two teams can each have a registration zero without colliding. An independent player can transfer without rewriting an earlier appearance.",
+  "constraints": "If writes must update multiple records atomically, design the application transaction with the driver. If a point lookup with expiry is sufficient, consider Redis. For aggregates over a frozen export, use a reporting store.",
+  "verify": [
+    "export FJELL_MONGO_URL=mongodb://127.0.0.1:27017",
+    "cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings",
+    "cargo test --locked && cargo run --locked --example demo && cargo package --locked --list"
+  ],
+  "example": "examples/demo.rs",
+  "playbook": "docs/playbooks.md",
+  "expected": "The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended."
+}
