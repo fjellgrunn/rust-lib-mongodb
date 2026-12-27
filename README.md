@@ -1,10 +1,24 @@
-[![Fjell · Rust · MongoDB](docs/cover.jpg)](https://getfjell.com/)
+# fjell-lib-mongodb · Rust
 
-# Fjell MongoDB for Rust
+Use a MongoDB collection for conditional writes and point reads. Page through direct children by full parent key and child kind.
 
-**Does one screen need all the registrations under a specific team season?** MongoStore keeps one document per Item. It indexes the full parent path, so two teams can each have a registration zero without colliding. An independent player can transfer without rewriting an earlier appearance.
+[Source release 0.1.0](https://github.com/fjellgrunn/rust-lib-mongodb/tree/b254b20370e0614f7366bd2e2b98f822489117bc) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.rs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Read direct children
+
+Select entries by kind and the entire parent token. Sort by complete identity before applying a page limit. With entry `0` under each of two accounts, a page for account `A` must exclude the entry under `B`.
+
+**Public API** · `MongoStore`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-lib-mongodb = { git = "https://github.com/fjellgrunn/rust-lib-mongodb", rev = "b254b20370e0614f7366bd2e2b98f822489117bc" }
+```
+
+[API reference](https://getfjell.com/lib-mongodb.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-mongodb) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-lib-mongodb)
 
 ## Run the example
 
@@ -15,6 +29,11 @@ Use an isolated local MongoDB server with permission to create and drop test col
 export FJELL_MONGO_URL=mongodb://127.0.0.1:27017
 cargo run --locked --example demo
 ```
+
+The direct-child page returns four field values in key order, 7, 1, 9 and 4. It includes historical records under the selected parent.
+
+<details>
+<summary>Sample application · fixture values and source</summary>
 
 The first team’s 2026 season returns shirts 7, 1, 9 and 4 in token order. This page includes historical registrations, including ones that have ended.
 
@@ -66,6 +85,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+</details>
 
 ## When to use it
 
